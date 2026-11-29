@@ -1,0 +1,152 @@
+.base-facts {
+  --facts-line:#d8e5ec;
+  container: project-facts / inline-size;
+  min-width:0;
+  margin:clamp(18px,2.7vw,34px) 0;
+  padding:clamp(16px,2.15vw,30px);
+  color:#263c49;
+  background:#fff;
+  border:1px solid var(--facts-line);
+  border-radius:12px;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+.base-facts > h2 {
+  margin:0 0 16px;
+  color:#263f50;
+  font:800 clamp(20px,2vw,29px)/1.35 NanumSquareNeoExtraBold,Pretendard,sans-serif;
+  letter-spacing:-.045em;
+}
+.base-facts .base-fact-grid {
+  display:grid;
+  grid-template-columns:repeat(var(--fact-columns, 1), minmax(0,1fr));
+  gap:8px;
+  margin:0;
+}
+.base-facts .base-fact {
+  min-width:0;
+  padding:12px 14px;
+  box-sizing:border-box;
+  border:1px solid #dce7ee;
+  border-radius:7px;
+  background:#f3f8fb;
+}
+.base-facts .base-fact dt {
+  margin:0 0 4px;
+  color:#4c6677;
+  font:700 13px/1.45 Pretendard,sans-serif;
+}
+.base-facts .base-fact dd {
+  margin:0;
+  color:#233d4b;
+  font:500 15px/1.55 Pretendard,sans-serif;
+}
+.base-fact-phrase {
+  display:inline-block;
+  max-inline-size:100%;
+  vertical-align:top;
+  text-wrap:balance;
+}
+.base-fact-note {font-size:.94em;font-weight:500;color:#415869}
+.base-facts .base-fact-wide,
+.base-facts .base-fact-work {
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:5.2rem minmax(0,1fr);
+  gap:15px;
+  align-items:baseline;
+  padding:10px 2px;
+  border:0;
+  border-bottom:1px solid var(--facts-line);
+  border-radius:0;
+  background:#fff;
+}
+.base-facts .base-fact-wide dt,
+.base-facts .base-fact-work dt {margin:0}
+.base-facts .base-fact-work {display:block;padding:10px 0 0;border-bottom:0}
+.base-facts .base-fact-work dt {margin-bottom:8px}
+.base-facts .base-work-links {
+  display:grid;
+  grid-template-columns:repeat(var(--work-columns, 1),minmax(0,1fr));
+  grid-auto-rows:1fr;
+  gap:8px;
+}
+.base-facts a.base-work-link {
+  display:inline-flex;
+  gap:9px;
+  align-items:center;
+  justify-content:space-between;
+  text-wrap:balance;
+  min-height:42px;
+  box-sizing:border-box;
+  max-width:100%;
+  padding:7px 11px;
+  border:1px solid #c4dbe7;
+  border-radius:7px;
+  background:#eff7fc;
+  color:#285974;
+  font:700 14px/1.45 Pretendard,sans-serif;
+  text-decoration:none;
+  letter-spacing:-.015em;
+}
+.base-facts a.base-work-link::after {
+  content:'';
+  flex:none;
+  width:5px;
+  height:5px;
+  border:solid currentColor;
+  border-width:1.5px 1.5px 0 0;
+  transform:rotate(45deg);
+}
+.base-facts a.base-work-link:hover,
+.base-facts a.base-work-link:focus-visible {
+  color:#193c51;
+  background:#e1f0f9;
+  border-color:#7ba8bf;
+  text-decoration:none;
+}
+.base-facts a.base-work-link:focus-visible {outline:2px solid #4d809d;outline-offset:2px}
+@media(max-width:650px) {
+  .base-facts {padding:14px;border-radius:9px}
+  .base-facts .base-fact-grid {gap:6px}
+  .base-facts .base-fact {padding:9px 10px}
+  .base-facts .base-fact dd {font-size:14px}
+  .base-facts .base-fact-wide,.base-facts .base-fact-work {
+    display:block;
+    padding:9px 1px;
+  }
+  .base-facts .base-fact-wide dt,.base-facts .base-fact-work dt {margin:0 0 5px;padding:0}
+  .base-facts .base-work-links {gap:6px}
+  .base-facts a.base-work-link {min-height:44px}
+}
+@container project-facts (max-width: 54rem) {
+  .base-facts .base-fact-grid,.base-facts .base-work-links {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .base-facts :is(.base-fact-grid,.base-work-links):is([data-count="4"],[data-count="5"]) {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .base-fact-grid[data-count="5"] > .base-fact-period,
+  .base-work-links[data-count="5"] > :last-child { grid-column:1 / -1; }
+}
+@container project-facts (max-width: 37rem) {
+  .base-facts .base-fact-grid,.base-facts .base-work-links {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .base-fact-grid[data-count="3"] > .base-fact:nth-child(3),
+  .base-work-links[data-count="3"] > :last-child { grid-column:1 / -1; }
+}
+@container project-facts (max-width: 20rem) {
+  .base-facts .base-fact-grid,.base-facts .base-fact-grid[data-count],
+  .base-facts .base-work-links,.base-facts .base-work-links[data-count] {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .base-facts .base-fact:not(.base-fact-wide,.base-fact-work) {
+    display:grid;
+    grid-template-columns:4.3rem minmax(0,1fr);
+    align-items:baseline;
+    gap:8px;
+  }
+  .base-facts .base-fact dt {margin-bottom:0}
+  .base-facts .base-fact-work dt {margin-bottom:6px}
+}

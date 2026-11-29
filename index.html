@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -421,8 +421,11 @@ h1,h2,h3,h4,.hero-role{font-family:NanumSquareNeoExtraBold,Pretendard,sans-serif
 
 </style>
 <link rel="stylesheet" href="portfolio.css?v=20261023-final">
+<link rel="stylesheet" href="prototypes/v13-family/base-project.css">
+<link rel="stylesheet" href="prototypes/v13-family/base-facts.css">
+<link rel="stylesheet" href="prototypes/v13-family/original-palette.css">
 </head>
-<body data-design="blue">
+<body data-design="blue" class="local-portfolio">
 <header class="nav"><div class="wrapx nav-in">
   <a class="brand" href="#0-0" id="brand"></a>
   <nav class="tabs" id="tabs" aria-label="섹션"></nav>
@@ -440,7 +443,9 @@ h1,h2,h3,h4,.hero-role{font-family:NanumSquareNeoExtraBold,Pretendard,sans-serif
 #previewNotice{padding:12px 20px;background:#315f80;color:white;font:14px Pretendard,sans-serif;text-align:center}#previewNotice a{color:white;text-decoration:underline;margin-left:16px}
 @media(max-width:640px){.pf-columns,[data-columns="2"]{grid-template-columns:minmax(0,1fr)!important}}
 </style>
-<script src="data.js?v=20261026-mba-intro-line"></script>
+<script src="data.js"></script>
+<script src="prototypes/v13-family/base-project.js"></script>
+<script src="prototypes/v13-family/base-facts.js"></script>
 <script>
 if (new URLSearchParams(location.search).has("preview")){
   let previewLoaded = false;
@@ -615,12 +620,12 @@ function mountVideos(root){
 /* ---------- 문서 ---------- */
 /* 그룹 머리말에 이미 뜬 링크는 문서에서 다시 보여주지 않는다 (같은 버튼 두 번 노출 방지) */
 let shownLinks = new Set();
-function docSection(l, li){
+function docSection(l, li, introMedia = ""){
   const links = linkRow((l.links||[]).filter(x => !shownLinks.has(x.url)), "doc-links", "btn key sm");
   return `<section class="doc-sec rv" id="d${li}">
     <div class="doc-head"><h2 class="doc-title">${esc(l.title)}</h2>${
       l.tag ? `<span class="doc-tag">${esc(l.tag)}</span>` : ""}</div>
-    ${links}
+    ${links}${introMedia}
     <div class="doc">${l.html||""}</div>
   </section>`;
 }
@@ -645,6 +650,7 @@ function measureNavigation(){
 }
 
 function renderPane(){
+  window.baseProjectReading.reset();
   const u = UNITS[curU]; if (!u) return;
   curM = Math.min(Math.max(0, curM), u.mids.length - 1);
   const m = u.mids[curM];
@@ -657,18 +663,27 @@ function renderPane(){
   const head = isAbout ? "" : `<header class="phead rv" id="project-detail">
       <h1>${esc(m.title)}</h1>
       ${m.meta ? `<p class="meta">${esc(m.meta)}</p>` : ""}
-      ${linkRow(links, "links", "btn key")}
+      ${linkRow(isProject ? links.filter(l => !ytId(l.url)) : links, "links", "btn key")}
       ${m.cover && !m.hideDetailCover ? `<img class="cover" src="${esc(m.cover)}" alt="${esc(m.title)} 대표 이미지" loading="lazy">` : ""}
     </header>`;
 
   shownLinks = isAbout ? new Set() : new Set(links.map(l => l.url));
 
-  const jump = m.lessons.length > 2 ? `<nav class="jump" aria-label="문서 바로가기">${m.lessons.map((l,i) =>
+  const jump = !isProject && m.lessons.length > 2 ? `<nav class="jump" aria-label="문서 바로가기">${m.lessons.map((l,i) =>
     `<button type="button" data-j="${i}"${i?"":' class="on"'}>${esc(l.title)}</button>`).join("")}</nav>` : "";
 
-  const projectTools = isProject ? `<div class="project-tools"><nav class="project-mini" aria-label="프로젝트 선택">${u.mids.map((x,i)=>`<button type="button" data-m="${i}" class="mini-card${i===curM?' on':''}" aria-pressed="${i===curM}">${x.cover?`<img src="${esc(x.cover)}" alt="">`:''}<span>${esc(x.title.replace(/ — .*/,''))}</span></button>`).join('')}</nav>${jump}</div>` : '';
+  const introMedia = isProject ? linkRow(links.filter(l => ytId(l.url)), "links", "btn key") : "";
+  const documents = m.lessons.map((lesson,i) => docSection(lesson, i, i === 0 ? introMedia : "")).join("");
+  const content = isProject
+    ? projectGallery(u) + `<div class="local-project-reading"><div class="local-project-pages">${head}${documents}</div></div>`
+    : sub + head + jump + documents;
   view.innerHTML = (isAbout ? heroHTML() : "")
-    + `<div class="wrapx"><div class="pane${isAbout ? " about" : ""}">${isProject?projectGallery(u):sub}${projectTools}${head}${isProject?'':jump}${m.lessons.map(docSection).join("")}</div></div>`;
+    + `<div class="wrapx"><div class="pane${isAbout ? " about" : ""}">${content}</div></div>`;
+  if (isProject) {
+    const layout = view.querySelector('.local-project-reading');
+    window.baseProjectReading.mountIntroduction(layout, m, curM);
+    window.baseProjectReading.mountContents(layout, m, curM);
+  }
   measureNavigation();
 
   if (isAbout) mountHeroArt();
@@ -771,7 +786,7 @@ function route(){
   if(curU===projIx && p.length===2) requestAnimationFrame(()=>document.getElementById("project-detail")?.scrollIntoView({block:"start",behavior:"instant"}));
   document.querySelectorAll('a[href^="admin.html"]').forEach(a => a.href = 'admin.html#' + curU + '-' + curM + '-' + (+p[2] || 0));
   if (p.length > 2 && p[2] !== ""){
-    const el = document.getElementById("d" + (+p[2] || 0));
+    const el = document.getElementById(curU === 0 && p[2] === "activities" ? "activities" : "d" + (+p[2] || 0));
     if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "start", behavior:"instant" }));
   }
 }
@@ -779,6 +794,9 @@ addEventListener("hashchange", route);
 
 renderFoot();
 </script>
-<script src="portfolio.js?v=20261023-final"></script>
+<script src="portfolio.js?v=20261130"></script>
+<script src="prototypes/v13-family/reading-breaks.js"></script>
+<script src="design-v13.js?v=20261130"></script>
+<script type="module" src="prototypes/miner-pet/miner-pet.js?v=20f4784f"></script>
 </body>
 </html>

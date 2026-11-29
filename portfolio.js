@@ -88,10 +88,13 @@ renderPane = function () {
   originalPane();
   renderPlanningDownloads();
   if (curU === 0) {
-    view.querySelectorAll('.doc-sec').forEach((sec,i)=>sec.querySelector('.doc-head').insertAdjacentHTML('afterbegin', `<span class="study-section-no">${numberLabel(i)}</span>`));
-    wrapSubsections(view.querySelector('#d1 .doc'),'study-tool-group');
-    wrapSubsections(view.querySelector('#d2 .doc'),'study-work-step');
-    wrapSubsections(view.querySelector('#d3 .doc'),'study-ai-block');
+    const groups = new Map([['Tools','study-tool-group'],['업무 방식','study-work-step'],['업무에서의 AI 활용 방식','study-ai-block']]);
+    view.querySelectorAll('.doc-sec').forEach((sec,i)=>{
+      const title = sec.querySelector('.doc-title').textContent;
+      sec.dataset.aboutTitle = title;
+      sec.querySelector('.doc-head').insertAdjacentHTML('afterbegin', `<span class="study-section-no">${numberLabel(i)}</span>`);
+      if (groups.has(title)) wrapSubsections(sec.querySelector('.doc'), groups.get(title));
+    });
   } else if (curU !== projIx) {
     view.querySelector('.phead').insertAdjacentHTML('beforeend','<p class="study-activity-intro">함께 만들고, 배우고, 나눈 경험입니다.</p>');
     view.querySelectorAll('.doc-sec').forEach((sec,i)=>{
