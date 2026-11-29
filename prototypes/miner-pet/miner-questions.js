@@ -43,6 +43,10 @@ export function createQuestionPanel(pet, workingSprite, setMining) {
       <p class="miner-asked" hidden></p>
       <div class="miner-working" role="status" hidden><span class="miner-working-icon" aria-hidden="true"></span>답변을 준비중입니다.</div>
       <div class="miner-response" aria-live="polite" aria-atomic="true"></div>
+      <div class="miner-topic-preview" hidden>
+        <div class="miner-topic-options" role="group" aria-label="요약할 주제"></div>
+        <p id="miner-topic-summary" aria-live="polite" aria-atomic="true"></p>
+      </div>
       <div class="miner-sources" hidden></div>
       <button type="button" class="miner-examples-again" hidden>예시 질문 다시 보기</button>
     </div>
@@ -62,6 +66,9 @@ export function createQuestionPanel(pet, workingSprite, setMining) {
   const suggestions = panel.querySelector('.miner-examples');
   const asked = panel.querySelector('.miner-asked');
   const response = panel.querySelector('.miner-response');
+  const preview = panel.querySelector('.miner-topic-preview');
+  const options = preview.querySelector('.miner-topic-options');
+  const summary = preview.querySelector('p');
   const working = panel.querySelector('.miner-working');
   working.querySelector('.miner-working-icon').append(workingSprite);
   const sources = panel.querySelector('.miner-sources');
@@ -140,6 +147,8 @@ export function createQuestionPanel(pet, workingSprite, setMining) {
   new ResizeObserver(reposition).observe(panel);
 
   function showSources(items) {
+    sources.replaceChildren();
+    sources.hidden = true;
     const hashes = new Set();
     for (const item of items) {
       if (!isPortfolioRoute(item?.hash) || typeof item.label !== 'string' || !item.label.trim() || hashes.has(item.hash)) continue;
@@ -174,15 +183,44 @@ export function createQuestionPanel(pet, workingSprite, setMining) {
     }
     if (hashes.size) {
       const label = document.createElement('p');
-      label.textContent = '관련 항목';
+      label.textContent = '아래 버튼을 누르면 해당 본문으로 이동합니다.';
       sources.prepend(label);
       sources.hidden = false;
     }
   }
 
+  function showHelpTopics() {
+    options.replaceChildren();
+    const lessons = window.PORTFOLIO_UNITS?.[0]?.mids?.[0]?.lessons || [];
+    lessons.forEach((lesson, index) => {
+      if (!['업무 방식', '업무에서의 AI 활용 방식'].includes(lesson.title)) return;
+      const template = document.createElement('template');
+      template.innerHTML = lesson.html || '';
+      template.content.querySelectorAll('br').forEach(br => br.replaceWith(' '));
+      const intro = Array.from(template.content.querySelectorAll('p, li'), el => el.textContent.trim())
+        .find(text => text.length > 0);
+      if (!intro) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = lesson.title === '업무 방식' ? '업무 방식' : 'AI 활용 방식';
+      button.setAttribute('aria-controls', summary.id);
+      button.addEventListener('click', () => {
+        for (const option of options.children) {
+          option.setAttribute('aria-pressed', String(option === button));
+        }
+        summary.textContent = intro.match(/^.*?[.!?。！？](?=\s|$)/s)?.[0] || intro;
+        showSources([{hash: '#0-0-' + index, label: button.textContent + ' 본문 보기'}]);
+      });
+      options.append(button);
+    });
+    preview.hidden = !options.childElementCount;
+    options.firstElementChild?.click();
+  }
+
   async function ask(question) {
     if (pending || !question || question.length > input.maxLength) return;
     suggestions.hidden = true;
+    preview.hidden = true;
     again.hidden = true;
     sources.replaceChildren();
     sources.hidden = true;
@@ -191,10 +229,8 @@ export function createQuestionPanel(pet, workingSprite, setMining) {
     body.scrollTop = 0;
     input.value = '';
     if (question.replace(/[?？.!]+$/, '') === helpQuestion.slice(0, -1)) {
-      response.textContent = '궁금한 개념을 쉽게 풀어 드리거나 같이 아이디어를 떠올릴 수 있어요. 가볍게 퀴즈를 내 달라고 하셔도 좋아요. 포트폴리오에 담긴 작업이나 경험을 물으시면 답변과 함께 관련 페이지도 안내해 드려요.';
-      const about = window.PORTFOLIO_UNITS?.[0]?.mids?.[0]?.lessons || [];
-      showSources(about.flatMap((lesson, index) => ['업무 방식','업무에서의 AI 활용 방식'].includes(lesson.title)
-        ? [{hash:'#0-0-'+index, label:lesson.title+' 보기'}] : []));
+      response.textContent = '제가 게임을 기획하는 과정과 AI를 활용한 경험을 소개해 드릴 수 있어요. 궁금한 개념을 물어보거나 가볍게 퀴즈를 요청하셔도 좋아요.';
+      showHelpTopics();
       lastQuestion = '';
       lastAnswer = '';
       lastRevision = '';
@@ -264,6 +300,7 @@ export function createQuestionPanel(pet, workingSprite, setMining) {
     lastRevision = '';
     asked.hidden = true;
     response.textContent = '';
+    preview.hidden = true;
     sources.hidden = true;
     again.hidden = true;
     suggestions.hidden = false;

@@ -1,8 +1,8 @@
-import { createQuestionPanel } from './miner-questions.js';
+import { createQuestionPanel } from './miner-questions.js?v=2';
 
 const stylesheet = document.createElement('link');
 stylesheet.rel = 'stylesheet';
-stylesheet.href = new URL('miner-pet.css', import.meta.url);
+stylesheet.href = new URL('miner-pet.css?v=2', import.meta.url);
 await new Promise((resolve,reject) => {
   stylesheet.onload = resolve;
   stylesheet.onerror = reject;

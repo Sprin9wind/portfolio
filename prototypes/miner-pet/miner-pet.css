@@ -57,6 +57,12 @@ body .miner-pet[aria-expanded="false"]:not([data-state="drag"])::after {
   body .miner-widget { --pet-width: 120px; }
   body .miner-widget:not(.is-placed) { left: max(0px, env(safe-area-inset-left)); }
 }
+@media (min-width: 1400px) {
+  body[data-section="about"] .miner-widget:not(.is-placed) {
+    left: max(8px, calc((100% - var(--reading-frame)) / 2 - 12px));
+    bottom: max(20px, 29svh, calc(100svh - 710px));
+  }
+}
 @media (max-width: 1249px) {
   body[data-section="projects"] .miner-widget:not(.is-placed) {
     bottom: calc(90px + env(safe-area-inset-bottom));
@@ -100,13 +106,16 @@ body .miner-pet[aria-expanded="false"]:not([data-state="drag"])::after {
 .miner-examples > p { color: #465d71; }
 .miner-examples h3 { margin: 14px 0 6px; color: #405970; font: 700 13px/1.5 var(--font); }
 .miner-examples > div, .miner-sources { display: grid; justify-items: start; gap: 7px; }
-.miner-examples button, .miner-sources a, .miner-questions .miner-examples-again {
+.miner-examples button, .miner-sources a, .miner-topic-options button, .miner-questions .miner-examples-again {
   display: inline-flex; align-items: center; justify-content: space-between; gap: 9px; max-width: 100%;
   min-height: 36px; padding: 6px 11px; border: 1px solid #d0e0ee; border-radius: 9px;
   background: #fff; color: #194882; font: 600 14px/1.5 var(--font); text-align: left; text-decoration: none;
   word-break: keep-all; overflow-wrap: anywhere;
 }
-.miner-examples button:hover, .miner-sources a:hover, .miner-questions .miner-examples-again:hover { background: #edf5fc; border-color: #9ebddd; }
+.miner-examples button:hover, .miner-sources a:hover, .miner-topic-options button:hover, .miner-questions .miner-examples-again:hover { background: #edf5fc; border-color: #9ebddd; }
+.miner-topic-preview { display: grid; gap: 9px; }
+.miner-topic-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.miner-topic-options button[aria-pressed="true"] { background: #e5effa; border-color: #88afd6; color: #143e70; }
 .miner-question-body .miner-asked {
   justify-self: end; max-width: 92%; padding: 7px 11px; background: #e7f1fa;
   border-radius: 12px 12px 3px 12px; color: #25435d; font-weight: 600; font-size: 14px;
@@ -115,7 +124,7 @@ body .miner-pet[aria-expanded="false"]:not([data-state="drag"])::after {
 .miner-working { display: flex; align-items: center; gap: 10px; color: #405970; }
 .miner-working-icon { width: 54px; aspect-ratio: 34 / 33; position: relative; overflow: hidden; flex: none; }
 .miner-response:empty { display: none; }
-.miner-question-body .miner-sources p { color: #50677a; font-size: 12px; font-weight: 700; }
+.miner-question-body .miner-sources p { color: #50677a; font-size: 13px; }
 .miner-sources a { background: #f3f8fd; }
 .miner-sources a span { flex: none; }
 .miner-questions .miner-examples-again { justify-self: start; }
