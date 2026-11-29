@@ -23,17 +23,6 @@ body .miner-dismiss {
 }
 body .miner-dismiss:hover { background: #eef5fc; }
 body .miner-dismiss:focus-visible, .local-portfolio .helper-entry:focus-visible { outline: 2px solid #205bc0; outline-offset: 2px; }
-.local-portfolio .blue-profile-stage > button.helper-entry {
-  pointer-events: auto; z-index: 1; border: 0; padding: 0; background: transparent; cursor: pointer;
-  transform: none; filter: none; line-height: 1; overflow: visible;
-}
-.helper-entry img { display: block; width: 100%; height: auto; transform: rotate(-12deg); filter: drop-shadow(0 4px 3px #17233b18); }
-.helper-entry-label {
-  display: inline-block; position: absolute; bottom: 0; left: 50%; transform: translate(-50%, 35%);
-  padding: 5px 10px; white-space: nowrap; border: 1px solid #b5cee2; border-radius: 20px;
-  color: #235a82; background: #fff; font: 700 13px/1.2 var(--font);
-}
-.helper-entry:hover .helper-entry-label { background: #edf5fc; border-color: #81a8c9; }
 body .miner-pet[data-state="drag"] { cursor: grabbing; }
 body .miner-pet:focus-visible { outline: 2px solid #426c8b; outline-offset: 2px; }
 body .miner-pet[aria-expanded="false"]:not([data-state="drag"])::after {
