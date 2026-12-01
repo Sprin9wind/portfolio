@@ -108,7 +108,7 @@
         const heading = element('h4');
         heading.append(...name.childNodes);
         head.append(heading);
-        const use = element('p');
+        const use = element(detail.matches('ul') ? 'ul' : 'p');
         use.append(...detail.childNodes);
         return group('sky-tool', head, use);
       });

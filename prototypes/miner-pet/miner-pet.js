@@ -2,7 +2,7 @@ import { createQuestionPanel } from './miner-questions.js?v=2';
 
 const stylesheet = document.createElement('link');
 stylesheet.rel = 'stylesheet';
-stylesheet.href = new URL('miner-pet.css?v=2', import.meta.url);
+stylesheet.href = new URL('miner-pet.css?v=3', import.meta.url);
 await new Promise((resolve,reject) => {
   stylesheet.onload = resolve;
   stylesheet.onerror = reject;
@@ -30,13 +30,17 @@ await new Promise((resolve,reject) => {
   const frameCount = 25;
   sheet.style.setProperty('--miner-frames', frameCount);
   pet.append(sheet);
+  const bubble = document.createElement('span');
+  bubble.className = 'miner-idle-bubble';
+  bubble.setAttribute('aria-hidden', 'true');
+  bubble.innerHTML = '<i></i><i></i><i></i>';
   const dismiss = document.createElement('button');
   dismiss.type = 'button';
   dismiss.className = 'miner-dismiss';
   dismiss.textContent = '×';
   dismiss.title = '헬퍼 숨기기';
   dismiss.setAttribute('aria-label', '헬퍼 숨기기');
-  widget.append(pet, dismiss);
+  widget.append(pet, bubble, dismiss);
   document.body.append(widget);
   const workingSprite = sheet.cloneNode();
   const questions = createQuestionPanel(pet, workingSprite, setMining);
@@ -116,6 +120,8 @@ await new Promise((resolve,reject) => {
     const top = Math.round(clamp(y,margin,margin+height));
     widget.style.setProperty('--pet-x', left+'px');
     widget.style.setProperty('--pet-y', top+'px');
+    // Beside the helmet when there is no space above it at the top edge.
+    widget.dataset.bubblePlacement = top >= 38 ? 'above' : left < margin + width/2 ? 'right' : 'left';
     widget.classList.add('is-placed');
     position = [width ? (left-margin)/width : 0, height ? (top-margin)/height : 0];
     questions.reposition();

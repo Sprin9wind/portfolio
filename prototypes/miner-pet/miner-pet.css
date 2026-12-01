@@ -12,7 +12,7 @@ body button.miner-pet {
   -webkit-tap-highlight-color: transparent;
 }
 body .miner-widget.is-placed {
-  left: 0; top: 0; bottom: auto;
+  left: 0; top: 0; bottom: auto; z-index: 51;
   transform: translate3d(var(--pet-x), var(--pet-y), 0);
 }
 body .miner-widget[hidden] { display: none; }
@@ -25,6 +25,33 @@ body .miner-dismiss:hover { background: #eef5fc; }
 body .miner-dismiss:focus-visible, .local-portfolio .helper-entry:focus-visible { outline: 2px solid #205bc0; outline-offset: 2px; }
 body .miner-pet[data-state="drag"] { cursor: grabbing; }
 body .miner-pet:focus-visible { outline: 2px solid #426c8b; outline-offset: 2px; }
+.miner-idle-bubble {
+  position: absolute; right: 5%; bottom: 100%; display: none;
+  align-items: center; justify-content: center; gap: 4px;
+  width: 49px; height: 30px; box-sizing: border-box; pointer-events: none;
+  border: 1px solid #a8c6e0; border-radius: 18px; background: #fff;
+  box-shadow: 0 2px 5px #2945621c;
+}
+.miner-pet[aria-expanded="false"][data-state="idle"] + .miner-idle-bubble { display: flex; }
+.miner-idle-bubble::after {
+  content: ""; position: absolute; width: 8px; height: 8px; box-sizing: border-box;
+  background: #fff; border: solid #a8c6e0; border-width: 0 1px 1px 0;
+  bottom: -5px; left: 17px; transform: rotate(45deg);
+}
+.miner-widget[data-bubble-placement="right"] .miner-idle-bubble { inset: 5px auto auto calc(100% + 4px); }
+.miner-widget[data-bubble-placement="left"] .miner-idle-bubble { inset: 5px calc(100% + 4px) auto auto; }
+.miner-widget[data-bubble-placement="right"] .miner-idle-bubble::after { inset: 11px auto auto -5px; transform: rotate(135deg); }
+.miner-widget[data-bubble-placement="left"] .miner-idle-bubble::after { inset: 11px -5px auto auto; transform: rotate(-45deg); }
+.miner-idle-bubble > i { width: 5px; height: 5px; border-radius: 50%; background: #336795; }
+@media (prefers-reduced-motion: no-preference) {
+  .miner-idle-bubble > i { animation: miner-idle-dot 1.6s ease-in-out infinite; }
+  .miner-idle-bubble > i:nth-child(2) { animation-delay: 80ms; }
+  .miner-idle-bubble > i:nth-child(3) { animation-delay: 160ms; }
+}
+@keyframes miner-idle-dot {
+  0%, 30%, 100% { transform: translateY(0); }
+  15% { transform: translateY(-4px); }
+}
 body .miner-pet[aria-expanded="false"]:not([data-state="drag"])::after {
   content: "질문하기";
   position: absolute;

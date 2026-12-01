@@ -321,7 +321,14 @@ body.local-portfolio .local-has-intro > .doc-head {
 :is(#view [data-about-title="Tools"]) .local-tool-grid .skill-name { white-space: normal; overflow: visible; line-height: 1.4; }
 :is(#view [data-about-title="Tools"]) .local-tool-grid .skill-use { margin: 0; font-size: 14px; line-height: 1.6; }
 :is(#view [data-about-title="Tools"]) .local-tool-grid .local-ai-tools .skill { grid-template-columns: minmax(0, 1fr); row-gap: 5px; }
-.local-portfolio #view .local-ai-tools .skill-use { text-wrap: pretty; }
+.local-portfolio #view .local-ai-tools ul.skill-use {
+  display: grid;
+  gap: .45em;
+  padding-inline-start: 1.2em;
+  list-style-type: disc;
+}
+.local-portfolio #view .local-ai-tools .skill-use > li { margin: 0; line-height: 1.6; text-wrap: balance; }
+.local-portfolio #view .local-ai-tools .skill-use > li::marker { color: var(--accent-deep); }
 
 .local-about-shell :is(#view [data-about-title="업무에서의 AI 활용 방식"]) {
   container: about-ai / inline-size;
