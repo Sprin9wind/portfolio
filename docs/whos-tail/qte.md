@@ -2,13 +2,13 @@
 
 ## ● 저항 미니게임 개요
 
-**저항 미니게임 QTE는 꼬리를 잡혀도 바로 탈락하지 않고, C와 V 교대 입력으로 저항할 기회를 준다.**<br>최대 5초 동안 입력해 우세 게이지를 자기 쪽으로 밀어낸다.<br>잡은 쪽은 상대의 꼬리를 빼앗기 위해, 잡힌 쪽은 잡기를 뿌리치고 살아남기 위해 겨룬다.
+**저항 미니게임은 꼬리를 잡혔을 때 시작되는 공격자와 수비자의 입력 대결이다.**<br>두 플레이어는 최대 5초 동안 스페이스 키와 엔터 키를 번갈아 누른다. 공격자가 이기면 상대를 포획하고, 수비자가 이기면 잡기를 뿌리치고 탈출한다.
 
 | 구분 | 내용 |
 | --- | --- |
 | 참여자 | 공격자: 타깃의 꼬리를 잡은 플레이어<br>수비자: 꼬리를 잡힌 플레이어 |
 | 목표 | 공격자는 꼬리를 빼앗아 타깃을 탈락시킨다.<br>수비자는 잡기를 뿌리쳐 살아남는다. |
-| 조작 | 양쪽 모두 C부터 시작해 C → V → C 순서로 교대 입력한다.<br>다음에 눌러야 하는 키를 화면에서 강조한다. |
+| 조작 | 양쪽 모두 스페이스부터 시작해 Space → Enter → Space 순서로 교대 입력한다.<br>다음에 눌러야 하는 키를 화면에서 강조한다. |
 | 시간과 판정 | 최대 5초. 게이지가 한쪽 끝에 닿으면 즉시 종료한다.<br>시간이 끝나면 우세한 쪽이 이기며, 중앙이면 수비자가 탈출한다. |
 | 시도와 배율 | 한 판 안에서 같은 타깃에 대한 미니게임 진입 횟수를 누적한다. 공격 입력 배율은 최대 3단계다.<br>첫 진입 ×0.8 → 두 번째 ×1.0 → 세 번째부터 ×1.2. 이후에도 대결할 수 있다. |
 
@@ -32,7 +32,7 @@
 <text x="472" y="230" font-size="13">Yes</text><text x="628" y="150" font-size="13">No</text>
 <rect x="660" y="132" width="200" height="56" fill="#f3f4f4" stroke="#8c8f91" stroke-width="1.5"/><text x="760" y="155">잡기 시도 실패</text><text x="760" y="176">2초간 잡기 시전 불가</text>
 <rect x="250" y="240" width="400" height="56" fill="#f3f4f4" stroke="#8c8f91" stroke-width="1.5"/><text x="450" y="263">저항 미니게임 진입, 공격자의 시도 횟수 +1</text><text x="450" y="284">횟수에 따라 공격 입력 배율 적용</text>
-<rect x="250" y="330" width="400" height="56" fill="#f3f4f4" stroke="#8c8f91" stroke-width="1.5"/><text x="450" y="353">최대 5초 동안 양쪽이 C, V 교대 입력</text><text x="450" y="374">게이지는 가운데에서 시작</text>
+<rect x="250" y="330" width="400" height="56" fill="#f3f4f4" stroke="#8c8f91" stroke-width="1.5"/><text x="450" y="353">최대 5초 동안 양쪽이 스페이스, 엔터 교대 입력</text><text x="450" y="374">게이지는 가운데에서 시작</text>
 <path d="M450 410L600 460L450 510L300 460Z" fill="#e3e4e5" stroke="#8c8f91" stroke-width="1.5"/><text x="450" y="455">게이지가 한쪽</text><text x="450" y="476">끝에 닿았는가?</text>
 <text x="220" y="450" font-size="13">공격 끝</text><text x="680" y="450" font-size="13">수비 끝</text><text x="490" y="540" font-size="13">5초 종료</text>
 <path d="M450 560L600 610L450 660L300 610Z" fill="#e3e4e5" stroke="#8c8f91" stroke-width="1.5"/><text x="450" y="605">게이지가 공격 쪽으로</text><text x="450" y="626">기울어 있는가?</text>
@@ -45,22 +45,17 @@
 
 # 꼬리 잡기_게이지 UI와 입력 안내
 
-## ● C / V를 선택한 이유
-
-- 오른손은 마우스에 둔 채, WASD로 이동하던 왼손을 가까운 C / V로 옮겨 교대 입력하도록 한다.
-- 추격에서 저항 미니게임으로 전환할 때 손의 이동 부담을 줄이려는 의도다.
-
 ## ● 화면 배치
 
 - 미니게임 패널은 **화면 하단 중앙**에 배치해 두 캐릭터가 보이는 중앙 영역을 가리지 않는다.
 - 조작 키, 남은 시간, 대결의 우세를 한 패널에 모아 확인하도록 한다.
 
-<div class="qte-ui"><svg viewBox="0 0 900 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="저항 미니게임 UI, C와 V 키, 남은 시간, 시간 막대, 중앙에서 시작하는 우세 게이지">
+<div class="qte-ui"><svg viewBox="0 0 900 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="저항 미니게임 UI, 스페이스와 엔터 키, 남은 시간, 시간 막대, 중앙에서 시작하는 우세 게이지">
 <defs><marker id="direction" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#444"/></marker></defs>
 <rect x="114" y="62" width="672" height="192" fill="#333" stroke="#111" stroke-width="2"/>
 <rect x="330" y="78" width="112" height="88" rx="6" fill="#777" stroke="#fff" stroke-width="3"/>
 <rect x="458" y="78" width="112" height="88" rx="6" fill="#eee" stroke="#888" stroke-width="3"/>
-<g font-family="P,sans-serif" font-weight="700" text-anchor="middle"><text x="386" y="136" font-size="48" fill="#fff">C</text><text x="514" y="136" font-size="48" fill="#222">V</text></g>
+<g font-family="P,sans-serif" font-weight="700" text-anchor="middle"><text x="386" y="132" font-size="32" fill="#fff">Space</text><text x="514" y="132" font-size="32" fill="#222">Enter</text></g>
 <text x="154" y="148" font-family="P,sans-serif" font-size="26" fill="#fff" font-weight="700">5.0초</text>
 <rect x="154" y="174" width="592" height="8" fill="#ddd"/><circle cx="746" cy="178" r="7" fill="#eee"/>
 <rect x="154" y="198" width="592" height="24" fill="#ccc"/><rect x="154" y="198" width="296" height="24" fill="#777"/><circle cx="450" cy="210" r="12" fill="#fff" stroke="#222" stroke-width="2"/>
@@ -75,7 +70,7 @@
 
 | 번호 | 요소 | 표시와 변화 |
 | --- | --- | --- |
-| 1 | C / V 조작 키 | C부터 시작하며, 다음에 눌러야 하는 키를 강조한다.<br>유효 입력이 들어오면 반대 키로 강조를 옮기고, 눌린 상태도 표시한다. |
+| 1 | Space / Enter 조작 키 | 스페이스부터 시작하며, 다음에 눌러야 하는 키를 강조한다.<br>유효 입력이 들어오면 반대 키로 강조를 옮기고, 눌린 상태도 표시한다. |
 | 2 | 남은 시간 | 5.0초에서 시작해 남은 시간을 소수점 한 자리로 표시한다. |
 | 3 | 시간 막대 | 처음에는 가득 차 있다.<br>남은 시간에 맞춰 오른쪽 끝점이 왼쪽으로 이동한다. |
 | 4 | 우세 게이지 | 중앙에서 시작한다.<br>공격 입력은 경계점을 오른쪽으로, 수비 입력은 왼쪽으로 옮긴다. |
@@ -108,7 +103,7 @@
 
 | 항목 | 기준 |
 | --- | --- |
-| 유효 입력 | 양쪽 모두 C부터 시작해 번갈아 입력한다. 같은 키의 연속 입력은 반영하지 않는다. |
+| 유효 입력 | 양쪽 모두 스페이스부터 시작해 번갈아 입력한다. 같은 키의 연속 입력은 반영하지 않는다. |
 | 시간과 시작점 | 최대 5초, 전체 게이지의 중앙(50%)에서 시작한다. |
 | 입력 이동량 | 전체 게이지를 100%로 본다. 수비는 입력 1회당 왼쪽으로 4%,<br>공격은 4%에 시도 배율을 적용한 만큼 오른쪽으로 이동시킨다. |
 | 동시 입력 | 양쪽의 동시 입력을 함께 반영한 뒤 승패를 판단한다.<br>이동량이 같으면 서로 상쇄한다. |
